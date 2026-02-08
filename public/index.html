@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Web Screen Streaming</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <div>
+          <div class="title">Web Screen Streaming</div>
+          <div class="subtitle">Host or watch a live screen share. WebRTC P2P.</div>
+        </div>
+        <div class="status" id="wsStatus">Disconnected</div>
+      </header>
+
+      <div class="grid">
+        <section class="card">
+          <h2>Host</h2>
+          <div class="log" id="hostLog"></div>
+          <label class="field">
+            <span>Name</span>
+            <input id="hostName" placeholder="Host name" />
+          </label>
+          <button id="startHost" class="primary">Start sharing</button>
+          <button id="stopHost" class="ghost" disabled>Stop</button>
+          <div class="note" id="hostNote">Not sharing</div>
+          <video id="hostPreview" autoplay muted playsinline></video>
+        </section>
+
+        <section class="card">
+          <h2>Viewer</h2>
+          <div class="log" id="viewerLog"></div>
+          <label class="field">
+            <span>Your name</span>
+            <input id="viewerName" placeholder="Viewer name" />
+          </label>
+          <div class="hosts" id="hostsList">
+            <div class="empty">No active hosts</div>
+          </div>
+          <button id="refreshHosts" class="ghost">Refresh list</button>
+          <div class="note" id="viewerNote">Select a host to watch.</div>
+          <video id="viewerVideo" autoplay playsinline controls></video>
+        </section>
+      </div>
+
+      <footer class="footer">
+        Works best on the same network or with reachable STUN/TURN servers.
+      </footer>
+    </div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
