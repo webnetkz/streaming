@@ -9,5 +9,8 @@
   "dependencies": {
     "express": "^4.19.2",
     "ws": "^8.17.0"
+  },
+  "devDependencies": {
+    "playwright": "^1.58.2"
   }
 }
